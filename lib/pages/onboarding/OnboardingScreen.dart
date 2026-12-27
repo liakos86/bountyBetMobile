@@ -223,13 +223,13 @@ class OnboardingScreen extends StatelessWidget {
         // Navigate to home screen
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => ParentPage()),
+          MaterialPageRoute(builder: (_) => ParentPage(0)),
         );
       },
       onSkip: () {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => ParentPage()),
+          MaterialPageRoute(builder: (_) => ParentPage(0)),
         );
       },
       showSkipButton: true,

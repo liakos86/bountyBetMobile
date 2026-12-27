@@ -3,15 +3,20 @@ import 'dart:ui';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_app/pages/OddsPage.dart';
+import 'package:flutter_app/l10n/app_localizations.dart';
 
+
+import '../enums/FantasyLeagueStatus.dart';
 import '../models/UserPrediction.dart';
 import '../models/constants/ColorConstants.dart';
-import '../models/match_event.dart';
+import '../models/constants/Constants.dart';
+import '../models/context/AppContext.dart';
 
 class GestureDetectorForOdds extends StatefulWidget {
 
  List<UserPrediction> selectedOdds = <UserPrediction>[];
+
+ bool isReadyToPredict;
 
   int eventId;
 
@@ -32,15 +37,18 @@ class GestureDetectorForOdds extends StatefulWidget {
     required this.callbackForOdds,
     required this.toRemove,
     required this.eventId,
+    required this.isReadyToPredict,
   }): super(key: key);
 
   @override
-  GestureDetectorForOddsState createState() => GestureDetectorForOddsState(selectedOdds: selectedOdds, prediction: prediction, predictionText: predictionText, eventId: eventId, toRemove: toRemove, callbackForOdds: callbackForOdds);
+  GestureDetectorForOddsState createState() => GestureDetectorForOddsState(isReadyToPredict:isReadyToPredict,  selectedOdds: selectedOdds, prediction: prediction, predictionText: predictionText, eventId: eventId, toRemove: toRemove, callbackForOdds: callbackForOdds);
 }
 
 class GestureDetectorForOddsState extends State<GestureDetectorForOdds>{
 
   int eventId;
+
+  bool isReadyToPredict;
 
   // UserPrediction? selected;
 
@@ -57,6 +65,7 @@ class GestureDetectorForOddsState extends State<GestureDetectorForOdds>{
   GestureDetectorForOddsState({
     // required this.selected,
     required this.selectedOdds,
+    required this.isReadyToPredict,
     required this.prediction,
     required this.predictionText,
     required this.callbackForOdds,
@@ -70,7 +79,15 @@ class GestureDetectorForOddsState extends State<GestureDetectorForOdds>{
 
     return GestureDetector(
                       onTap: () {
-                        callbackForOdds.call(prediction!);
+
+                        isReadyToPredict ?
+
+                        callbackForOdds.call(prediction!)
+
+                            :
+
+                        showToastForCreateLeague();
+
                       },
 
                       child:
@@ -127,6 +144,17 @@ class GestureDetectorForOddsState extends State<GestureDetectorForOdds>{
 
         ),
       );
+  }
+
+  showToastForCreateLeague() {
+
+    String text = AppContext.fantasyLeague.mongoId == Constants.defMongoId ?
+    AppLocalizations.of(context)!.prompt_create_league
+    : AppLocalizations.of(context)!.prompt_pending_league;
+
+    ScaffoldMessenger.of(context).showSnackBar(  SnackBar(
+      content: Text('${text}'), showCloseIcon: true,  duration: const Duration(seconds: 3),
+    ));
   }
 
 

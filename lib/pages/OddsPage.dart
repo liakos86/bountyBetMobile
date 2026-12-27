@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_app/enums/BetStatus.dart';
 import 'package:flutter_app/utils/client/HttpActionsClient.dart';
-import 'package:flutter_app/widgets/DialogTabbedLoginOrRegister.dart';
 import 'package:flutter_app/l10n/app_localizations.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -27,6 +26,7 @@ import '../utils/DateUtils.dart';
 import '../widgets/CustomTabIcon.dart';
 import '../widgets/NoGames.dart';
 import '../widgets/row/DialogProgressBarWithText.dart';
+import 'UserSelectionPage.dart';
 import 'onboarding/OnboardingScreen.dart';
 
 
@@ -242,12 +242,18 @@ class OddsPageState extends State<OddsPage> with SingleTickerProviderStateMixin{
             //user not logged
             else if (AppContext.user.mongoUserId == Constants.defMongoId){
 
-              showDialog(context: context, builder: (context) =>
-                  DialogTabbedLoginOrRegister(
-                    registerCallback: registerUserCallback,
-                    loginCallback: loginUserCallback,
-                  )
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => UserSelectionPage()),
               )
+
+
+              // showDialog(context: context, builder: (context) =>
+              //     DialogTabbedLoginOrRegister(
+              //       registerCallback: registerUserCallback,
+              //       loginCallback: loginUserCallback,
+              //     )
+              // )
 
             }
             //open betslip

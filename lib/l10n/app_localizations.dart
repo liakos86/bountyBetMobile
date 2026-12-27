@@ -1343,6 +1343,18 @@ abstract class AppLocalizations {
   /// **'Welcome to FantasyTips'**
   String get welcome;
 
+  /// No description provided for @prompt_create_league.
+  ///
+  /// In en, this message translates to:
+  /// **'Click \'Fantasy\' to create a League and start free predictions!'**
+  String get prompt_create_league;
+
+  /// No description provided for @prompt_pending_league.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your League to start!'**
+  String get prompt_pending_league;
+
   /// No description provided for @run_this.
   ///
   /// In en, this message translates to:

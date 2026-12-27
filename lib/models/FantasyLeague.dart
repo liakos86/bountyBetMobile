@@ -212,6 +212,15 @@ class FantasyLeague implements Comparable<FantasyLeague>{
     return clone;
   }
 
+  @override
+  String toString() {
+    return 'FL('
+        'mongoId: $mongoId, '
+        'name: $name, '
+        'status: $status, '
+        ')';
+  }
+
 
 
 }

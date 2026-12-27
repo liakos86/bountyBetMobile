@@ -353,5 +353,8 @@
      "skip": "Skip",
      "welcome": "Welcome to FantasyTips",
 
+     "prompt_create_league": "Click 'Fantasy' to create a League and start free predictions!",
+     "prompt_pending_league": "Waiting for your League to start!",
+
      "run_this" : "flutter gen-l10n"
 }

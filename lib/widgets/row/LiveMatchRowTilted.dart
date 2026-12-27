@@ -54,9 +54,9 @@ class LiveMatchRowTiltedState extends State<LiveMatchRowTilted> {
                     flex:flexSizeForLeading()
                    ,
                     child:
-                    ( MatchEventStatus.INPROGRESS.statusStr == gameWithOdds.status || MatchEventStatus.NOTSTARTED.statusStr == gameWithOdds.status ) ?
-                _buildTiltedFavourite()
-                        :
+                //     ( MatchEventStatus.INPROGRESS.statusStr == gameWithOdds.status || MatchEventStatus.NOTSTARTED.statusStr == gameWithOdds.status ) ?
+                // _buildTiltedFavourite()
+                //         :
 
                     (gameWithOdds.odds != null && gameWithOdds.winnerCodeNormalTime != null &&
                         MatchEventStatus.FINISHED == MatchEventStatus.fromStatusText(gameWithOdds.status)) ?
@@ -181,65 +181,65 @@ class LiveMatchRowTiltedState extends State<LiveMatchRowTilted> {
     return gameWithOdds;
   }
 
-  _buildTiltedFavourite() {
-
-      return
-        Transform(
-            transformHitTests: true,
-            transform: Matrix4.skewX(-0.2), // Tilt the container
-            child: Container(
-                margin: const EdgeInsets.only(left:6),
-                //padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                // margin: EdgeInsets.symmetric(horizontal: 4),
-                decoration: BoxDecoration(
-                    color: Colors.blue[100],
-                    // Background color of the parallelogram
-                    borderRadius: BorderRadius.circular(8),
-                    //border: Border.all(color: Colors.black87, width: 1)
-                ),
-                child:
-
-
-                GestureDetector(
-                    onTap: () async =>
-                    {
-
-                      if ((await checkFirebasePermission())
-                          .authorizationStatus ==
-                          AuthorizationStatus.authorized){
-
-                        if (gameWithOdds.isFavourite){
-                          sharedPrefs.removeFavEvent(
-                              gameWithOdds.eventId.toString()),
-                          updateFav(false)
-                        } else
-                          {
-                            sharedPrefs.appendEventId(
-                                gameWithOdds.eventId.toString()),
-                            updateFav(true)
-                          },
-                        ParentPageState.favouritesUpdate(),
-                      }
-                    },
-
-                    child:
-                    Column(
-                        children: [
-                          Align(
-                            alignment: Alignment.center,
-                            child:
-                            gameWithOdds.isFavourite ?
-                            const Icon(Icons.star_outlined, color: Colors.redAccent)
-                                :
-                            const Icon(Icons.star_border, color: Color(ColorConstants.my_dark_grey)),
-                          )
-                        ]
-                    )
-                )
-            )
-        );
-
-  }
+  // _buildTiltedFavourite() {
+  //
+  //     return
+  //       Transform(
+  //           transformHitTests: true,
+  //           transform: Matrix4.skewX(-0.2), // Tilt the container
+  //           child: Container(
+  //               margin: const EdgeInsets.only(left:6),
+  //               //padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+  //               // margin: EdgeInsets.symmetric(horizontal: 4),
+  //               decoration: BoxDecoration(
+  //                   color: Colors.blue[100],
+  //                   // Background color of the parallelogram
+  //                   borderRadius: BorderRadius.circular(8),
+  //                   //border: Border.all(color: Colors.black87, width: 1)
+  //               ),
+  //               child:
+  //
+  //
+  //               GestureDetector(
+  //                   onTap: () async =>
+  //                   {
+  //
+  //                     if ((await checkFirebasePermission())
+  //                         .authorizationStatus ==
+  //                         AuthorizationStatus.authorized){
+  //
+  //                       if (gameWithOdds.isFavourite){
+  //                         sharedPrefs.removeFavEvent(
+  //                             gameWithOdds.eventId.toString()),
+  //                         updateFav(false)
+  //                       } else
+  //                         {
+  //                           sharedPrefs.appendEventId(
+  //                               gameWithOdds.eventId.toString()),
+  //                           updateFav(true)
+  //                         },
+  //                       ParentPageState.favouritesUpdate(),
+  //                     }
+  //                   },
+  //
+  //                   child:
+  //                   Column(
+  //                       children: [
+  //                         Align(
+  //                           alignment: Alignment.center,
+  //                           child:
+  //                           gameWithOdds.isFavourite ?
+  //                           const Icon(Icons.star_outlined, color: Colors.redAccent)
+  //                               :
+  //                           const Icon(Icons.star_border, color: Color(ColorConstants.my_dark_grey)),
+  //                         )
+  //                       ]
+  //                   )
+  //               )
+  //           )
+  //       );
+  //
+  // }
 
   Future<NotificationSettings> checkFirebasePermission() async {
     FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -261,9 +261,9 @@ class LiveMatchRowTiltedState extends State<LiveMatchRowTilted> {
   }
 
   flexSizeForLeading() {
-    if ( MatchEventStatus.INPROGRESS.statusStr == gameWithOdds.status || MatchEventStatus.NOTSTARTED.statusStr == gameWithOdds.status ){
-      return 3;
-    }
+    // if ( MatchEventStatus.INPROGRESS.statusStr == gameWithOdds.status || MatchEventStatus.NOTSTARTED.statusStr == gameWithOdds.status ){
+    //   return 3;
+    // }
 
     if  (gameWithOdds.odds != null &&  gameWithOdds.winnerCodeNormalTime != null){
       return 3;

@@ -369,6 +369,9 @@
        "skip": "Παράβλεψη",
        "welcome": "Καλώς ήρθατε στο FantasyTips",
 
+       "prompt_create_league": "Πατήστε 'Fantasy' για να δημιουργήσετε ένα νέο League και να ξεκινήσετε τις δωρεάν προβλέψεις!",
+       "prompt_pending_league": "Το νέο League θα ξεκινήσει σύντομα!",
+
       "run_this" : "flutter gen-l10n"
 
 

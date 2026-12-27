@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_app/enums/MatchEventStatus.dart';
 import 'package:flutter_app/widgets/GestureDetectorForOdds.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../enums/FantasyLeagueStatus.dart';
@@ -75,20 +76,21 @@ import 'LiveMatchRowTilted.dart';
                 /// Match row (title/info)
                 LiveMatchRowTilted(gameWithOdds: gameWithOdds,),
 
+
                 /// Odds row
-                if (gameWithOdds.odds != null &&
-                    gameWithOdds.status == MatchEventStatus.NOTSTARTED.statusStr
-                    &&
-                    (
-                        (AppContext.fantasyLeague.mongoId == Constants.defMongoId && hasNotSeenWalkThrough())
-                        ||
-                        (AppContext.fantasyLeague.status == FantasyLeagueStatus.RUNNING.statusCode &&
-                         AppContext.fantasyLeague.selectedLeagueIds.contains(gameWithOdds.leagueId)
-                        )
-                    )
-                    // AppContext.fantasyLeague.status == FantasyLeagueStatus.RUNNING.statusCode &&
-                    // AppContext.fantasyLeague.selectedLeagueIds.contains(gameWithOdds.leagueId)
-                )
+                // if (gameWithOdds.odds != null &&
+                //     gameWithOdds.status == MatchEventStatus.NOTSTARTED.statusStr
+                //     &&
+                //     (
+                //         (AppContext.fantasyLeague.mongoId == Constants.defMongoId && hasNotSeenWalkThrough())
+                //         ||
+                //         (AppContext.fantasyLeague.status == FantasyLeagueStatus.RUNNING.statusCode &&
+                //          AppContext.fantasyLeague.selectedLeagueIds.contains(gameWithOdds.leagueId)
+                //         )
+                //     )
+                // )
+
+                if (shouldShowOdds())
 
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
@@ -100,20 +102,27 @@ import 'LiveMatchRowTilted.dart';
                             padding: const EdgeInsets.all(4),
                             child:
 
-
-
                             GestureDetectorForOdds(
                               key: UniqueKey(),
+                              isReadyToPredict: shouldHaveClickableOdds(),
                               selectedOdds: selectedOdds,
                               eventId: gameWithOdds.eventId,
                               predictionText: '1:',
-                              callbackForOdds: (AppContext.fantasyLeague.mongoId == Constants.defMongoId && hasNotSeenWalkThrough()) ? callbackForWalkThrough : callbackForOdds,
+
+                              callbackForOdds: shouldShowOdds() ? callbackForOdds : (UserPrediction prediction) {
+                                // nothing to do
+                              },
+
                               prediction: gameWithOdds.odds?.odd1,
                               toRemove: [
                                 gameWithOdds.odds?.odd2,
                                 gameWithOdds.odds?.oddX
                               ],
-                            ),
+                            )
+
+
+
+                            ,
                           ),
                         ),
                         Expanded(
@@ -122,10 +131,13 @@ import 'LiveMatchRowTilted.dart';
                             padding: const EdgeInsets.all(4),
                             child: GestureDetectorForOdds(
                               key: UniqueKey(),
+                              isReadyToPredict: shouldHaveClickableOdds(),
                               selectedOdds: selectedOdds,
                               eventId: gameWithOdds.eventId,
                               predictionText: 'X:',
-                              callbackForOdds: (AppContext.fantasyLeague.mongoId == Constants.defMongoId && hasNotSeenWalkThrough()) ? callbackForWalkThrough : callbackForOdds,
+                              callbackForOdds: shouldShowOdds() ? callbackForOdds : (UserPrediction prediction) {
+                                // nothing to do
+                              },
                               prediction: gameWithOdds.odds?.oddX,
                               toRemove: [
                                 gameWithOdds.odds?.odd2,
@@ -140,10 +152,13 @@ import 'LiveMatchRowTilted.dart';
                             padding: const EdgeInsets.all(4),
                             child: GestureDetectorForOdds(
                               key: UniqueKey(),
+                              isReadyToPredict: shouldHaveClickableOdds(),
                               selectedOdds: selectedOdds,
                               eventId: gameWithOdds.eventId,
                               predictionText: '2:',
-                              callbackForOdds: (AppContext.fantasyLeague.mongoId == Constants.defMongoId && hasNotSeenWalkThrough()) ? callbackForWalkThrough : callbackForOdds,
+                              callbackForOdds: shouldShowOdds() ? callbackForOdds : (UserPrediction prediction) {
+                                // nothing to do
+                              },
                               prediction: gameWithOdds.odds?.odd2,
                               toRemove: [
                                 gameWithOdds.odds?.odd1,
@@ -162,9 +177,9 @@ import 'LiveMatchRowTilted.dart';
       );
     }
 
-  bool hasNotSeenWalkThrough(){
-    return !sharedPrefs.getBoolByKey(sp_seen_walk_through);
-  }
+  // bool hasNotSeenWalkThrough(){
+  //   return !sharedPrefs.getBoolByKey(sp_seen_walk_through);
+  // }
 
 
 
@@ -247,6 +262,39 @@ import 'LiveMatchRowTilted.dart';
     //     gameWithOdds.isFavourite = newfav;
     //   });
     // }
+    
+//    DIFFERENT METHOD TO SHOW AND TO SELECT ODD
+
+  bool shouldShowOdds(){
+    return (gameWithOdds.odds != null &&
+        gameWithOdds.status == MatchEventStatus.NOTSTARTED.statusStr
+
+            &&
+        (
+        ( (AppContext.fantasyLeague.status == FantasyLeagueStatus.RUNNING.statusCode || AppContext.fantasyLeague.status == FantasyLeagueStatus.PENDING.statusCode)
+                &&
+             AppContext.fantasyLeague.selectedLeagueIds.contains(gameWithOdds.leagueId))
+
+         ||
+
+            ( AppContext.fantasyLeague.mongoId == Constants.defMongoId
+                )
+
+        )
+    );
+  }
+
+    bool shouldHaveClickableOdds(){
+      return (gameWithOdds.odds != null &&
+          gameWithOdds.status == MatchEventStatus.NOTSTARTED.statusStr
+          &&
+          (
+              ( AppContext.fantasyLeague.status == FantasyLeagueStatus.RUNNING.statusCode
+                  &&
+                  AppContext.fantasyLeague.selectedLeagueIds.contains(gameWithOdds.leagueId))
+          )
+      );
+    }
 
 
   }

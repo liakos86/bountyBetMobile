@@ -643,5 +643,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get welcome => 'Καλώς ήρθατε στο FantasyTips';
 
   @override
+  String get prompt_create_league => 'Πατήστε \'Fantasy\' για να δημιουργήσετε ένα νέο League και να ξεκινήσετε τις δωρεάν προβλέψεις!';
+
+  @override
+  String get prompt_pending_league => 'Το νέο League θα ξεκινήσει σύντομα!';
+
+  @override
   String get run_this => 'flutter gen-l10n';
 }

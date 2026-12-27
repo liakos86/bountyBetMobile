@@ -39,6 +39,7 @@ import '../widgets/row/DialogProgressBarWithText.dart';
 import 'LeaderBoardPage.dart';
 import 'LivePage.dart';
 import 'MyFantasyLeaguesPage.dart';
+import 'UserSelectionPage.dart';
 
   /*
    * The current device locale. It can change at any time by user.
@@ -48,9 +49,14 @@ import 'MyFantasyLeaguesPage.dart';
 
 
   class ParentPage extends StatefulWidget {
+    late final int index ;
+
+     ParentPage(int index){
+      this.index = index;
+    }
 
   @override
-  ParentPageState createState() => ParentPageState();
+  ParentPageState createState() => ParentPageState(index);
 }
 
 /*
@@ -97,15 +103,9 @@ class ParentPageState extends State<ParentPage> with WidgetsBindingObserver {
   static GlobalKey leaderBoardPageKey = GlobalKey();
   static GlobalKey fantasyLeaguesPageKey = GlobalKey();
 
-  // updateConnState(bool conn){
-  //
-  //   if (!conn) {
-  //     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-  //       content: Text('Network connection lost'), showCloseIcon: true, duration: Duration(seconds: 5),
-  //     ));
-  //   }
-  //
-  // }
+  ParentPageState(int index){
+    selectedPageIndex = index;
+  }
 
   /*
    * Fetch the leagues async
@@ -709,14 +709,22 @@ class ParentPageState extends State<ParentPage> with WidgetsBindingObserver {
   }
 
   void promptLoginOrRegister() {
-    showDialog(context: context, builder: (context) =>
 
-                    DialogTabbedLoginOrRegister(
-                      registerCallback: registerUserCallback,
-                      loginCallback: loginUserCallback,
-                    )
-
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => UserSelectionPage()),
     );
+
+
+
+    // showDialog(context: context, builder: (context) =>
+    //
+    //                 DialogTabbedLoginOrRegister(
+    //                   registerCallback: registerUserCallback,
+    //                   loginCallback: loginUserCallback,
+    //                 )
+    //
+    // );
   }
 
   void updateLiveMatches(eventsPerDayMap) {}
